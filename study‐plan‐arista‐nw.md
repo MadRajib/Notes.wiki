@@ -65,8 +65,7 @@ Practice
 🔲 Parse ELF header
 
 ------------------------------------------------------------------------
-
-#📘 Week 3 --- Data Structures + Problem Solving
+# 📘 Week 3 --- Data Structures + Problem Solving
 
 Core DSA
 
@@ -91,7 +90,7 @@ Arista DSA Questions
 
 ------------------------------------------------------------------------
 
-#📘 Week 4 --- System Design + Display Rendering + Printer Support
+# 📘 Week 4 --- System Design + Display Rendering + Printer Support
 
 Linux Internals
 
