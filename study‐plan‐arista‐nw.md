@@ -1,6 +1,6 @@
 # 📘 Week 1 --- C Deep Dive + Memory + Pointers + Debuggers Basics
 
-### Topics
+Topics
 
 🔲 Stack / Heap / Global memory layout in C\
 🔲 Pointer arithmetic & array vs pointer\
@@ -13,7 +13,7 @@
 🔲 Understanding undefined behavior (UB)\
 🔲 Compilation pipeline: preprocess → compile → assemble → link → load
 
-### Practice
+Practice
 
 🔲 Write your own memcpy, memset, strlen\
 🔲 Implement a dynamic array in C\
@@ -22,7 +22,7 @@
 🔲 Implement circular linked list\
 🔲 Pointer-to-pointer modifications
 
-### GDB Basics
+GDB Basics
 
 🔲 TUI mode\
 🔲 bt, frame, info locals\
@@ -36,7 +36,7 @@
 
 # 📘 Week 2 --- Advanced C, Debuggers, Linux Internals, Tooling
 
-### Topics
+Topics
 
 🔲 Linker, relocation, PLT/GOT\
 🔲 Static vs shared libs\
@@ -47,7 +47,7 @@
 🔲 Mutex, semaphore\
 🔲 Cache lines & false sharing
 
-### Debugging Tools
+Debugging Tools
 
 🔲 GDB reverse debugging\
 🔲 Multi-process debugging\
@@ -57,7 +57,7 @@
 🔲 perf\
 🔲 objdump, readelf, nm
 
-### Practice
+Practice
 
 🔲 Implement malloc\
 🔲 Deadlock simulation\
@@ -68,7 +68,7 @@
 
 #📘 Week 3 --- Data Structures + Problem Solving
 
-### Core DSA
+Core DSA
 
 🔲 Linked list --- insert/delete/reverse\
 🔲 Circular linked list\
@@ -78,7 +78,7 @@
 🔲 Binary search variants\
 🔲 Strings
 
-### Arista DSA Questions
+Arista DSA Questions
 
 🔲 Prime factor of HCF\
 🔲 Level order traversal of 3-array tree\
@@ -93,7 +93,7 @@
 
 #📘 Week 4 --- System Design + Display Rendering + Printer Support
 
-### Linux Internals
+Linux Internals
 
 🔲 Syscalls & FD\
 🔲 epoll, select\
@@ -102,7 +102,7 @@
 🔲 Linux daemon\
 🔲 FSM design
 
-### Display Rendering (Sequence Diagram)
+Display Rendering (Sequence Diagram)
 
 🔲 Load display driver\
 🔲 Init framebuffer\
@@ -111,7 +111,7 @@
 🔲 Double buffering\
 🔲 Display HAL → Hardware
 
-### Add New Printer Support
+Add New Printer Support
 
 🔲 CUPS architecture\
 🔲 PPD capabilities\
@@ -124,7 +124,7 @@
 
 # 📘 Week 5 --- Mock Interviews + Debugging Drills
 
-### Daily Practice
+Daily Practice
 
 🔲 3 coding Q\
 🔲 1 bug fix\
@@ -134,7 +134,7 @@
 🔲 Debug core dump\
 🔲 Inspect assembly
 
-### Mock Interviews
+Mock Interviews
 
 🔲 C + pointers\
 🔲 DSA\
@@ -146,21 +146,21 @@
 
 # 📘 Final Sprint
 
-### C Revision
+C Revision
 
 🔲 Pointers, array decay\
 🔲 Memory layout\
 🔲 Function pointers\
 🔲 Bitfields
 
-### Debugging Revision
+Debugging Revision
 
 🔲 Core dumps\
 🔲 objdump\
 🔲 valgrind\
 🔲 Multi-thread debugging
 
-### DSA Revision
+DSA Revision
 
 🔲 Trees\
 🔲 Linked lists\
