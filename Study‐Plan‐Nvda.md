@@ -5,7 +5,7 @@
 ✅ Pointer arithmetic, array vs pointer differences \
 ✅ const, volatile, restrict [volatile example](https://github.com/MadRajib/Notes/blob/master/c_notes/examples.md#volatile) \
 ✅ Struct padding, alignment, packing \
-✅ Unions & hardware register mappings (example)(https://github.com/MadRajib/Notes/blob/master/c_notes/examples.md#union-struct-trick) \
+✅ Unions & hardware register mappings [example](https://github.com/MadRajib/Notes/blob/master/c_notes/examples.md#union-struct-trick) \
 ✅ Bit manipulation and bitfields \
 ✅ Function pointers, callbacks \
 ✅ Data structures (ring buffer, linked list, memory pool)
