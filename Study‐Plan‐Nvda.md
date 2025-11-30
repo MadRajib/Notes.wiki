@@ -13,7 +13,8 @@
 Hands-On Tasks
 
 🔲 Implement pointer increment demos \
-🔲 Create struct & print field offsets using offsetof() \
+✅ Create struct & print field offsets using offsetof() [link](https://github.com/MadRajib/Notes/blob/master/c_notes/examples.md#offsetof-implementation) \
+✅ Create struct & print field offsets using contianerof() [link](https://github.com/MadRajib/Notes/blob/master/c_notes/examples.md#containerof-implementation) \
 🔲 Implement bit macros for register operations \
 🔲 Implement a function-pointer state machine \
 🔲 Implement a lock-free ring buffer \
