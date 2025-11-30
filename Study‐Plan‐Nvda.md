@@ -3,7 +3,7 @@
 
 🔲 Understand stack/heap/global memory in C \
 🔲 Pointer arithmetic, array vs pointer differences \
-🔲 const, volatile, restrict \
+🔲 const, volatile, restrict [volatile example](https://github.com/MadRajib/Notes/blob/master/c_notes/examples.md#volatile) \
 🔲 Struct padding, alignment, packing \
 🔲 Unions & hardware register mappings \
 🔲 Bit manipulation and bitfields \
