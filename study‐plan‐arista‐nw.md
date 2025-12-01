@@ -2,35 +2,35 @@
 
 Topics
 
-🔲 Stack / Heap / Global memory layout in C\
-🔲 Pointer arithmetic & array vs pointer\
-🔲 const, volatile, restrict\
-🔲 Struct padding, alignment, packing\
-🔲 Unions & register mapping\
-🔲 Bit manipulation, bitfields\
-🔲 Function pointers, callbacks\
-🔲 Memory pool, ring buffer, linked list\
-🔲 Understanding undefined behavior (UB)\
-🔲 Compilation pipeline: preprocess → compile → assemble → link → load
+✅ Stack / Heap / Global memory layout in C\
+✅ Pointer arithmetic & array vs pointer\
+✅ const, volatile, restrict [volatile example](https://github.com/MadRajib/Notes/blob/master/c_notes/examples.md#volatile) \
+✅ Struct padding, alignment, packing \
+✅ Unions & hardware register mappings [example](https://github.com/MadRajib/Notes/blob/master/c_notes/examples.md#union-struct-trick) \
+✅ Bit manipulation, bitfields [link](https://github.com/MadRajib/Code_snippets-1/blob/main/bits_hacks/readme.md) \
+✅ Function pointers, callbacks \
+✅ Memory pool, ring buffer, linked list\
+✅ Understanding undefined behavior (UB)\
+✅ Compilation pipeline: preprocess → compile → assemble → link → load
 
 Practice
 
-🔲 Write your own memcpy, memset, strlen\
-🔲 Implement a dynamic array in C\
-🔲 Write a linked list with insert/delete at head/tail\
-🔲 Detect dangling pointer & double free cases\
-🔲 Implement circular linked list\
-🔲 Pointer-to-pointer modifications
+✅ Write your own memcpy, memset, strlen\
+✅ Implement a dynamic array in C\
+✅ Write a linked list with insert/delete at head/tail\
+✅ Detect dangling pointer & double free cases\
+✅ Implement circular linked list\
+✅ Pointer-to-pointer modifications
 
-GDB Basics
+GDB Basics [link](https://github.com/MadRajib/Notes/tree/master/gdb_notes#gdb)
 
-🔲 TUI mode\
-🔲 bt, frame, info locals\
-🔲 disassemble /m\
-🔲 x/20x, x/s, x/i\
-🔲 breakpoints, watchpoints\
-🔲 Debug segmentation fault\
-🔲 Core file debugging
+✅ TUI mode\
+✅ bt, frame, info locals\
+✅ disassemble /m\
+✅ x/20x, x/s, x/i\
+✅ breakpoints, watchpoints\
+✅ Debug segmentation fault\
+✅ Core file debugging
 
 ------------------------------------------------------------------------
 
