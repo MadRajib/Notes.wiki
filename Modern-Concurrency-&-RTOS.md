@@ -51,3 +51,11 @@ While RTOS focuses on timing, Linux concurrency (often using $\text{pthreads}$) 
       - ** Mitigation**: Priority aging (gradually boosting the priority of a starving thread).
 
 **Thread-Safe Design & Data Structures**
+
+In multi-core Linux kernel environments (often where device drivers run), you must ensure data access is safe.
+
+* **Atomic Operation**s: Using atomic primitives (like atomic increment/decrement) for simple counters, which guarantees the operation completes in one instruction, even on multi-core systems.
+
+* **Lock-Free Data Structures**: Designing queues or buffers that can be safely accessed by multiple threads without using mutexes. This is achieved using special CPU instructions like Compare-and-Swap (CAS), which offer superior performance and avoid the latency associated with kernel-level lock acquisition.
+
+* **Reader-Writer Locks**: Used when many threads read a resource but only a few write to it. This allows multiple reader threads to hold the lock simultaneously, but only one writer thread at a time. This boosts parallelism for read-heavy operations.
