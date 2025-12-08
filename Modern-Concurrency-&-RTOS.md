@@ -36,3 +36,18 @@ Priority Inversion is a classic scheduling failure that violates the core princi
          -  This works well, provided the other high-priority task(s) that try to access the mutex do not have a priority higher than the ceiling priority.
     - **Random boosting**: Ready tasks holding locks are [randomly boosted](https://en.wikipedia.org/wiki/Random_boosting) in priority until they exit the critical section. This solution was used in [Microsoft Windows](https://en.wikipedia.org/wiki/Microsoft_Windows)[[4]](https://en.wikipedia.org/wiki/Priority_inversion#cite_note-4) until it was replaced by AutoBoost a form of priority inheritance.[[5]](https://en.wikipedia.org/wiki/Priority_inversion#cite_note-5)
     - **Avoid Blocking**: Because priority inversion involves a low-priority task blocking a high-priority task, one way to avoid priority inversion is to avoid blocking, for example by using [non-blocking algorithms](https://en.wikipedia.org/wiki/Non-blocking_algorithm) such as [read-copy-update](https://en.wikipedia.org/wiki/Read-copy-update).
+
+### Linux Concurrency & Thread Safety
+While RTOS focuses on timing, Linux concurrency (often using $\text{pthreads}$) focuses on **robustness** and **throughput** for general-purpose applications and device drivers.
+
+**Deadlock, Livelock, and Starvation** : These are common hazards when dealing with shared resources.
+ - **Deadlock**: A state where a set of threads are permanently blocked because each thread is waiting for a resource held by another thread in the set.
+      - Example (Circular Wait): $\text{Thread 1}$ holds $\text{Mutex A}$ and waits for $\text{Mutex B}$. $\text{Thread 2}$ holds $\text{Mutex B}$ and waits for $\text{Mutex A}$.
+      - Prevention: Enforcing a strict ordering when acquiring multiple locks (e.g., always acquire A then B).
+ - **Livelock**: Threads continuously change their state in response to each other without making any actual progress. They are active, but they are not accomplishing useful work.
+      - As a real-world example, livelock occurs when two people meet in a narrow corridor, and each tries to be polite by moving aside to let the other pass, but they end up swaying from side to side without making any progress because they always both move the same way at the same time.
+
+-  **Starvation**: A thread is ready to run but is perpetually denied access to a CPU or critical resource because other higher-priority threads are always running or acquiring the lock first.
+      - ** Mitigation**: Priority aging (gradually boosting the priority of a starving thread).
+
+**Thread-Safe Design & Data Structures**
