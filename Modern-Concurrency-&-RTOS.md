@@ -26,5 +26,10 @@ Priority Inversion is a classic scheduling failure that violates the core princi
     - If the high-priority task is left [starved](https://en.wikipedia.org/wiki/Resource_starvation) of the resources, it might lead to a system malfunction or the triggering of pre-defined corrective measures, such as a [watchdog timer](https://en.wikipedia.org/wiki/Watchdog_timer) resetting the entire system.
     - Because priority inversion results in the execution of a lower-priority task blocking the high-priority task, it can lead to reduced system responsiveness or even the violation of response time guarantees.
 - **Mitigation Protocols**: These protocols temporarily elevate task priority to prevent the inversion:
+
+    - **Disabling all interrupts to protect critical sections**: Disabling all interrupts creates only two execution levels—preemptible and non-preemptible—so priority inversion, deadlocks, and hangs cannot occur, as critical sections always run to completion.
+         - Early UNIX used splx() levels to disable interrupts up to a chosen priority, avoiding full interrupt lockout.
+         - On multicore systems, a single shared busy-wait flag is used to lock inter-processor critical sections, effective mainly in simple embedded systems where shared resources are minimal.
+
     - **Priority Inheritance Protocol (PIP)**: When $\text{Task L}$ blocks $\text{Task H}$, $\text{Task L}$ temporarily inherits the priority of $\text{Task H}$. As soon as $\text{Task L}$ releases the resource, its priority reverts to its original level. This prevents $\text{Task M}$ from preempting $\text{Task L}$.
     - **Priority Ceiling Protocol (PCP)**: The shared resource itself is assigned a ceiling priority (equal to the highest priority of any task that might ever use it). When a task locks the resource, its running priority is immediately raised to this ceiling. This prevents the blocking condition from occurring in the first place.
