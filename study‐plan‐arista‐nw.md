@@ -4,7 +4,7 @@ Topics
 
 ✅ Stack / Heap / Global memory layout in C\
 ✅ Pointer arithmetic & array vs pointer\
-✅ const, volatile, restrict [volatile example](https://github.com/MadRajib/Notes/blob/master/c_notes/examples.md#volatile) \
+✅ const, volatile, restrict [volatile example](https://github.com/MadRajib/Notes/blob/master/pl_notes/c_notes/examples.md#volatile) \
 ✅ Struct padding, alignment, packing \
 ✅ Unions & hardware register mappings [example](https://github.com/MadRajib/Notes/blob/master/c_notes/examples.md#union-struct-trick) \
 ✅ Bit manipulation, bitfields [link](https://github.com/MadRajib/Code_snippets-1/blob/main/bits_hacks/readme.md) \
