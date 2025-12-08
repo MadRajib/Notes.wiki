@@ -6,3 +6,21 @@ The goal of an RTOS is to provide predictable timing and responsiveness. Your kn
 |-------------|-----------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
 | Concurrency | The system deals with many things at once through time-slicing (context switching). It is an illusion of simultaneous execution. | Common in single-core RTOS systems where multiple tasks share one CPU. Main challenge: managing shared data access. |
 | Parallelism | The system does many things at the same time using multiple independent processing units (cores). | Essential in modern multi-core SoCs (e.g., AMD/ARM). Main challenge: cache coherency and synchronization across cores. |
+
+### Task/Thread Synchronization
+
+Synchronization primitives are essential tools for enforcing **Mutual Exclusion** (only one task accessing a shared resource) and **Inter-Task Communication (ITC)**.
+- **Mutex (Mutual Exclusion)**: Used to protect Critical Sections of code or shared data structures (e.g., a linked list or a hardware register). A task must lock the mutex before entering the critical section and unlock it immediately after.
+- **Semaphore (Signaling & Counting)**:
+    * **Binary Semaphore**: Functions like a simple lock (only two states: taken/free) but is often used for signaling between tasks (e.g., an ISR signals a task that data is ready).
+    * **Counting Semaphore**: Used to manage a pool of resources (e.g., a buffer with 5 slots). The count indicates the number of available resources. Tasks wait if the count is zero.
+- **Condition Variables**: Used with a mutex to allow a thread to wait (sleep) until a specific condition becomes true, without continuously polling (wasting CPU cycles). Example: A consumer thread waits on a condition variable until a producer thread adds data to a queue.
+
+### Priority Inversion & Mitigation (Crucial RTOS Topic)
+
+Priority Inversion is a classic scheduling failure that violates the core principle of an RTOS: that a high-priority task should always run ahead of lower-priority tasks.
+- **Definition**: A high-priority task ($\text{Task H}$) becomes blocked and waits indefinitely, not by another high-priority task, but by a low-priority task ($\text{Task L}$) which holds a required shared resource (a mutex). A medium-priority task ($\text{Task M}$) then preempts and runs, effectively blocking $\text{Task H}$ through no fault of its own.
+    - The priority order is effectively inversed ($\text{L} \rightarrow \text{M} \rightarrow \text{H}$ instead of $\text{H} \rightarrow \text{M} \rightarrow \text{L}$).
+- **Mitigation Protocols**: These protocols temporarily elevate task priority to prevent the inversion:
+    - **Priority Inheritance Protocol (PIP)**: When $\text{Task L}$ blocks $\text{Task H}$, $\text{Task L}$ temporarily inherits the priority of $\text{Task H}$. As soon as $\text{Task L}$ releases the resource, its priority reverts to its original level. This prevents $\text{Task M}$ from preempting $\text{Task L}$.
+    - **Priority Ceiling Protocol (PCP)**: The shared resource itself is assigned a ceiling priority (equal to the highest priority of any task that might ever use it). When a task locks the resource, its running priority is immediately raised to this ceiling. This prevents the blocking condition from occurring in the first place.
