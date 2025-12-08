@@ -33,3 +33,4 @@ Priority Inversion is a classic scheduling failure that violates the core princi
 
     - **Priority Inheritance Protocol (PIP)**: When $\text{Task L}$ blocks $\text{Task H}$, $\text{Task L}$ temporarily inherits the priority of $\text{Task H}$. As soon as $\text{Task L}$ releases the resource, its priority reverts to its original level. This prevents $\text{Task M}$ from preempting $\text{Task L}$.
     - **Priority Ceiling Protocol (PCP)**: The shared resource itself is assigned a ceiling priority (equal to the highest priority of any task that might ever use it). When a task locks the resource, its running priority is immediately raised to this ceiling. This prevents the blocking condition from occurring in the first place.
+         -  This works well, provided the other high-priority task(s) that try to access the mutex do not have a priority higher than the ceiling priority.
