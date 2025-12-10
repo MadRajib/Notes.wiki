@@ -39,8 +39,11 @@ Has two major parts
    * **Significance**: This prevents deadlock. It ensures that if the critical section is free, a waiting process can eventually enter it, and the system does not unnecessarily halt or wait.
 1. Bounded Wating
    * **Definition**: There exists a limit (a bound) on the number of times that other processes are allowed to enter their critical sections after a process $P_i$ has made a request to enter its critical section and before that request is granted.
-  * **Significance**: This prevents starvation. It guarantees that a process won't wait forever to enter the critical section while other processes repeatedly enter and exit it.
+   * **Significance**: This prevents starvation. It guarantees that a process won't wait forever to enter the critical section while other processes repeatedly enter and exit it.
 
+A synchronisation mechanism that satisfies all three is considered a correct solution to the critical section problem.
+* **Mutual Exclusion** $\rightarrow$ **Safety** (ensures nothing bad happens - data integrity is preserved).
+* **Progress and Bounded Waiting** $\rightarrow$ Liveness (ensures something good eventually happens - processes can make progress).
 
 
 
