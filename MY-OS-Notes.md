@@ -269,3 +269,14 @@ typedef struct {
         * **Resource Ordering**: Assign a unique integer number to every resource type (e.g., Printer=1, Scanner=2, Disk Drive=3). A process must request resources in strictly increasing order of enumeration.
         * Never allow a process to request a lower numbered resouce than the last requested allocated.
         * Drawbacks: This constraint can be difficult to manage and may be inefficient if a process naturally needs resources in an order that violates the numbering scheme.
+
+### Deadlock Avodiance
+1. Banker's Algorithm: The Core Principle
+   * The Banker's Algorithm ensures that the system never enters an unsafe state.
+   * Safe State: A state where it is possible for the system to allocate resources to each process (up to its maximum need) in some order and still avoid a deadlock. This order is called a safe sequence.
+   * Unsafe State: A state that is not safe. While an unsafe state doesn't guarantee a deadlock, the system cannot guarantee that a deadlock will not occur from that state.
+
+   ### Priority Inversion
+   * Priority Inversion is a condition where a higher-priority task is indirectly forced to wait for a lower-priority task to release a resource, thereby violating the principles of priority-based scheduling.
+
+   * [read more](https://github.com/MadRajib/Notes/wiki/Modern-Concurrency-&-RTOS#priority-inversion--mitigation-crucial-rtos-topic)
