@@ -246,3 +246,26 @@ typedef struct {
        * DL prevention
        * DL avoidance [bankers algo]
        * DL detection and recovery [Doctor's algo]
+   ### Deadlock Prvention
+     1. Negate MEX
+        * Make resourcess serable whenever possible.
+        * Spooling: converting a dedicated resource into a sharable one.
+        * Drawback: Not practical for all resources
+     1. Negate Hold and Wait
+        * Ensure that whenever a process request a resouce it does not hold any other resources.
+        * Request all at once
+        * Process must release all the resource befor making a fresh or new request
+        * Drawbacks
+          * Low Resource Utilization: Resources are allocated for the entire duration of the process even if they are only needed briefly, leading to long periods of idleness.
+         * Starvation: A process that requires several popular resources may never get all of them simultaneously.
+     1. Negate No Preemption
+        * Allow resources to be preempted (taken away) from a process.
+        * **Forced Release on Wait**: If a process is holding resources and requests another resource that cannot be immediately allocated, the system forces the process to release all the resources it currently holds. It then waits for all resources (old and new) to become available before restarting.
+
+        * **Preemption of Waiting Processes**: If a resource is requested and is held by another process that is itself waiting for another resource, the system preempts the resource from the waiting process and gives it to the requesting process.
+        * Drawbacks: Only practical for resources whose state can be easily saved and restored (e.g., CPU registers, memory). It is generally not feasible for physical devices like printers or tape drives.
+     1. Negate Circular Wait
+        *  Impose a total linear ordering (ranking) on all resource types.
+        * **Resource Ordering**: Assign a unique integer number to every resource type (e.g., Printer=1, Scanner=2, Disk Drive=3). A process must request resources in strictly increasing order of enumeration.
+        * Never allow a process to request a lower numbered resouce than the last requested allocated.
+        * Drawbacks: This constraint can be difficult to manage and may be inefficient if a process naturally needs resources in an order that violates the numbering scheme.
