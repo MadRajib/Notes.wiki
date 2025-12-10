@@ -47,7 +47,15 @@ A synchronisation mechanism that satisfies all three is considered a correct sol
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/595ed667-7440-452e-86db-f86ed19187cb" />
 
-1. Lock Variable
+### Busy Waiting
+* Simple Locks
+* TSL (Test and Set Lock)
+* XCHG / SWAP
+* Strict Alternation
+* Peterson's Solution
+
+
+1. ** Simple Locks**
    * Busy Wait
    * No mutual exclusion
    ```c
@@ -72,8 +80,10 @@ test:
 // CS (critical section)
    ```
 * T1 : 1,2,3,4| T2: 1,2,3,4,5,6,7,CS | T1: 5,6,7,CS
+* **When to use ?** 
+   * Only in theoretical examples, as they fail Mutual Exclusion due to race conditions (unless atomic).
 
-1. TSL (Test Set Lock, atomic operations)
+1.** TSL (Test Set Lock, atomic operations)**
    * Gurantees Mutual exclusion
    * Gurantees Progress
    * BW not gurateed.
@@ -86,8 +96,10 @@ test:
 * T1: 1| T2: 1, 2, 3, CS, 1, 2, 3 | T2: 2, 3, 4
 * Hardware support has to be present
 * Not architectural neutral
+* **when to use ?** 
+   * **Multiprocessor Systems**: When the critical section is very short. The overhead of a context switch would be greater than the time spent busy waiting.
 
-
+3. **Strict Alternation**
 
 
 
