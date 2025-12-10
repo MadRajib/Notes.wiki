@@ -138,3 +138,23 @@ Section1 flag[i] = true;2turn = j;3while (flag[j] && turn == j);Critical Section
 ```
 * $$T_1: 1, 2 \ | \ T_2: 1, 2, 3(\text{Wait}) \ | \ T_1: 3(\text{Proceed}), 4, 5 \ | \ T_2: 3(\text{Proceed}), 4, 5$$
 * Theoretical, as it is complex and only works for two processes, but it correctly satisfies all three requirements (ME, Progress, Bounded Waiting).
+
+### Blocking Mecahanism
+* OS based
+* applicable to multiple process
+
+### Semaphores:
+   * counting semaphore [-inf, +inf]
+   * binary semaphore  [0/1]
+   * wait/down/p or singal/up/v
+1. Counting semaphores:
+```c
+typedef struct {
+   int value;      // no of sucessfull down
+   queue Type L;   // list of PCB's of those process that gets blocked while performing "down" unsuccessfully
+} CSEM;
+```
+   * case 1: if ++s -> -ve that implies : more than one blocked Tasks
+   * case 2: if ++s -> 0 that implies:  only 1 tasks is currently blocked
+   * case 3: if ++s -> > 0 tha implies: no blocked process  
+1. Binary semaphores (Mutex):
