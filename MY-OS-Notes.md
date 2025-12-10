@@ -120,6 +120,21 @@ turn 0;
 * Where to use ?
   * Purely theoretical/pedagogical, as it fails the Progress requirement.
 
-
-
-
+4. **Peterson solution**
+   * Only for 2 tasks
+   * Gurantees MEX
+   * Gurantees Progress
+   * Gurantess BW
+* Lock Variable + Strick Alteration
+  * If no task(i) is intereset -> no concept of trun
+  * if both are interested     -> then turn comes in picture
+  * any interested T(i)        -> should change flag from F to T
+  * if both interested, then make turn equal to their own id.
+  * check whether if T(i) is last or first to update turn.
+  * If first get insde CS, if last, then wait [FIFO order].
+```c
+Process Pi​ (where j=1−i) Line No. CodeEntry 
+Section1 flag[i] = true;2turn = j;3while (flag[j] && turn == j);Critical Section (CS)4// ... Critical Section Code ...Exit Section5flag[i] = false;
+```
+* $$T_1: 1, 2 \ | \ T_2: 1, 2, 3(\text{Wait}) \ | \ T_1: 3(\text{Proceed}), 4, 5 \ | \ T_2: 3(\text{Proceed}), 4, 5$$
+* Theoretical, as it is complex and only works for two processes, but it correctly satisfies all three requirements (ME, Progress, Bounded Waiting).
