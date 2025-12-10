@@ -31,8 +31,15 @@ Has two major parts
 
 ### Requirement for Synchronisation Mechanism
 1. Mutual Exclusion
+   * **Definition**: If one process $P_i$ is executing in its critical section, then no other process is allowed to be executing in its critical section.
+   * **Significance**: This is the most crucial requirement, ensuring that shared resources (data structures, files, etc.) are accessed by only one process at a time, preventing race conditions and maintaining data integrity.
 1. Progress
+   * **Definition**: If no process is executing in its critical section and some processes wish to enter their critical sections, then only those processes that are not executing in their remainder section can participate in the decision of which will enter the critical section next.
+   * This selection cannot be postponed indefinitely.
+   * **Significance**: This prevents deadlock. It ensures that if the critical section is free, a waiting process can eventually enter it, and the system does not unnecessarily halt or wait.
 1. Bounded Wating
+   * **Definition**: There exists a limit (a bound) on the number of times that other processes are allowed to enter their critical sections after a process $P_i$ has made a request to enter its critical section and before that request is granted.
+  * **Significance**: This prevents starvation. It guarantees that a process won't wait forever to enter the critical section while other processes repeatedly enter and exit it.
 
 
 
