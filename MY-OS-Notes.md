@@ -241,3 +241,8 @@ typedef struct {
      * for deadlock hold one back.
      * in case if the system has resources of multi-instanace type, the presence of a cycle in ti is only a **necessary** condition for DL
      * For single instance presence of a cycle is both sufficent and Neccessary condition.
+     * Strategies
+       * DL ignorance (ostrich apporach)
+       * DL prevention
+       * DL avoidance [bankers algo]
+       * DL detection and recovery [Doctor's algo]
