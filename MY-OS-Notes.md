@@ -222,3 +222,20 @@ typedef struct {
    T1:1|T2:1|T1:2 W|T2:2W deadlock
    ```
    * If both the tasks process perform down operation in same order, deadlock prevented but not in reverse order.
+
+   ## Concurency Problems
+   ### Deadlock
+     * starvation is long waiting
+     * deadlock is infinite waiting
+     * necessary condition for deadlock:
+        * MEX
+        * No-premption
+        * HOLD and wait
+        * Circular wait
+     * resources may be single(CPU) or multiple (regs)
+     * Min nof resources for no deadlock
+       * max no resource even if provided will cause a deadlock + 1.
+     * Max nof resource for deadlock
+       * reduce 1 instance from all requesting process request.
+     * for no deadlock $$\left( \sum_{i=1}^{n} xi \right) - n + 1$$
+     * for deadlock hold one back. 
