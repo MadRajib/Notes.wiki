@@ -55,7 +55,7 @@ A synchronisation mechanism that satisfies all three is considered a correct sol
 * Peterson's Solution
 
 
-1. ** Simple Locks**
+1. **Simple Locks**
    * Busy Wait
    * No mutual exclusion
    ```c
@@ -83,7 +83,7 @@ test:
 * **When to use ?** 
    * Only in theoretical examples, as they fail Mutual Exclusion due to race conditions (unless atomic).
 
-1.** TSL (Test Set Lock, atomic operations)**
+1. **TSL (Test Set Lock, atomic operations)**
    * Gurantees Mutual exclusion
    * Gurantees Progress
    * BW not gurateed.
@@ -100,6 +100,23 @@ test:
    * **Multiprocessor Systems**: When the critical section is very short. The overhead of a context switch would be greater than the time spent busy waiting.
 
 3. **Strict Alternation**
+   * No Progres
+   * Gurantess MEX
+   * Gurantess B.W
+
+* Every process waiting to endter CS has to check turn value, if not then wait.
+```c
+// Task 0
+while (trun != 0);
+<CS>
+turn 1;
+
+
+//Task 2
+while (turn != 1)
+<CS>
+turn 0;
+```
 
 
 
