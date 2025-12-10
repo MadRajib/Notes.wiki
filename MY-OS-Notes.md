@@ -47,6 +47,33 @@ A synchronisation mechanism that satisfies all three is considered a correct sol
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/595ed667-7440-452e-86db-f86ed19187cb" />
 
+1. Lock Variable
+   * Busy Wait
+   * No mutual exclusion
+   ```c
+   lock = 0; // vacant
+   lock = 1; // taken
+
+   while (!lock); // Entry section
+   lock = 1;
+
+   lock = 0;     // Exit section
+   ```
+```c
+test:
+(1)        push    rbp
+(2)        mov     rbp, rsp
+(3)        nop
+.L2:
+(4)        mov     eax, DWORD PTR lock[rip]
+(5)        test    eax, eax
+(6)        je      .L2
+(7)        mov     DWORD PTR lock[rip], 1
+// CS (critical section)
+   ```
+* T1 : 1,2,3,4| T2: 1,2,3,4,5,6,7,CS | T1: 5,6,7,CS
+
+
 
 
 
