@@ -73,7 +73,19 @@ test:
    ```
 * T1 : 1,2,3,4| T2: 1,2,3,4,5,6,7,CS | T1: 5,6,7,CS
 
-
+1. TSL (Test Set Lock, atomic operations)
+   * Gurantees Mutual exclusion
+   * Gurantees Progress
+   * BW not gurateed.
+```c
+(1) TSL LOCK, R0
+(2) CMP R0, #0
+(3) JNZ 1
+(4) CS
+```
+* T1: 1| T2: 1, 2, 3, CS, 1, 2, 3 | T2: 2, 3, 4
+* Hardware support has to be present
+* Not architectural neutral
 
 
 
