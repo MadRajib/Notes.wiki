@@ -158,3 +158,67 @@ typedef struct {
    * case 2: if ++s -> 0 that implies:  only 1 tasks is currently blocked
    * case 3: if ++s -> > 0 tha implies: no blocked process  
 1. Binary semaphores (Mutex):
+   * Only value 0/1
+   * In counting sem one can know no of blocked tasks but not in BSem.
+   * blocked Queue has process then value has to be zero.
+   * if Critical section is in process value has to be zero.
+   * but if value = 0, that doesn't mean its blocked.
+   * to know about the blocked process queue has to be checked.
+   * if 0 up is 0 then queue is not empty.
+   * if 0 up is 1 when queue is empty.
+   * Cases of BSEM
+   ```c
+   1.
+   S = 1
+    P(S)
+   S = 0
+   status -> sucess.
+
+   2.
+   S = 0
+    V(S)
+   S = 0/1 // depends
+   status -> sucess
+
+   3. 
+   S = 0
+    V(S)
+   S = 1
+   status -> sucess
+
+   4.
+   S = 0
+    P(S)
+   S = 0
+   status -> blocked
+
+   5.
+   S = 1
+    V(S)
+    S = 1
+   status -> sucess
+   ```
+   * If blocked queue is LIFO, then startvation is possible and no BW is guarteed.
+   * If blocked queue is FIFO, then all 3 (MEX, PRGRSS, BW) is guranteed.
+   * LIFO also quarantess BW only if 2 tasks.
+   ```c
+   1.
+   V(Mutex)
+    CS     // no MEX
+   P(Mutex)
+
+   2.
+   P(Mutex)
+    CS     // MEX but deadlock
+   P(Mutex)
+
+   eg. Deadlock
+   1. P(S)    P(T)
+   3. P(T)    P(S)
+   4. CS      CS
+   5. V(T)    V(S)
+   6. V(S)    V(T)
+
+   T1:1|T2:1|T1:2 W|T2:2W deadlock
+   ```
+   * If both the tasks process perform down operation in same order, deadlock prevented but not in reverse order.
