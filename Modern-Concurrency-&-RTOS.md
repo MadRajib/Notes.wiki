@@ -16,6 +16,16 @@ Synchronization primitives are essential tools for enforcing **Mutual Exclusion*
     * **Counting Semaphore**: Used to manage a pool of resources (e.g., a buffer with 5 slots). The count indicates the number of available resources. Tasks wait if the count is zero.
 - **Condition Variables**: Used with a mutex to allow a thread to wait (sleep) until a specific condition becomes true, without continuously polling (wasting CPU cycles). Example: A consumer thread waits on a condition variable until a producer thread adds data to a queue.
 
+1. **When to Use a Simple Lock (Mutex)** \
+    * Use only a lock (e.g., pthread_mutex_t, std::mutex, lock()) when you need to enforce mutual exclusion to protect a shared resource (data structure, variable, etc.) from concurrent access.
+
+    * The primary goal of a lock is to ensure that only one thread can execute a critical section of code at any given time.
+2. **When to Use a Conditional Variable (with a Lock)** \
+    * Use a lock combined with a condition variable when you need to enforce mutual exclusion AND a thread needs to wait for a specific logical condition (predicate) to become true before proceeding.
+    * **Thread Joining/Signaling**: A main thread needs to wait until a worker thread completes a specific task (the condition is: "task is finished").
+    * **Bounded Buffer**: Implementing a queue with a maximum size where threads must wait if the queue is full (producers) or empty (consumers).
+    * **Barrier Synchronization**: Multiple threads must all reach a certain point (the barrier) before any of them are allowed to proceed (the condition is: "all $N$ threads have arrived").
+
 ### Priority Inversion & Mitigation (Crucial RTOS Topic)
 
 Priority Inversion is a classic scheduling failure that violates the core principle of an RTOS: that a high-priority task should always run ahead of lower-priority tasks.
