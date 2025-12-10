@@ -238,4 +238,6 @@ typedef struct {
      * Max nof resource for deadlock
        * reduce 1 instance from all requesting process request.
      * for no deadlock $$\left( \sum_{i=1}^{n} xi \right) - n + 1$$
-     * for deadlock hold one back. 
+     * for deadlock hold one back.
+     * in case if the system has resources of multi-instanace type, the presence of a cycle in ti is only a **necessary** condition for DL
+     * For single instance presence of a cycle is both sufficent and Neccessary condition.
