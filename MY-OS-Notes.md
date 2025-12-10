@@ -23,8 +23,17 @@
    * Final result of output depends on the order in which they finish their update.
 1. **Preemption** : A task can be preemted by other.
 
+### Synchronisation Mechanism
+Has two major parts  
+1. Entry Section
+2. Exit Section : its job is to notify other about CS availability
+> ENTRY -> CS -> EXIT
 
- 
+### Requirement for Synchronisation Mechanism
+1. Mutual Exclusion
+1. Progress
+1. Bounded Wating
+
 
 
 
