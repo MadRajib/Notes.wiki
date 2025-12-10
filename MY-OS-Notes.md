@@ -117,6 +117,8 @@ while (turn != 1)
 <CS>
 turn 0;
 ```
+* Where to use ?
+  * Purely theoretical/pedagogical, as it fails the Progress requirement.
 
 
 
