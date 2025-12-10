@@ -45,6 +45,9 @@ A synchronisation mechanism that satisfies all three is considered a correct sol
 * **Mutual Exclusion** $\rightarrow$ **Safety** (ensures nothing bad happens - data integrity is preserved).
 * **Progress and Bounded Waiting** $\rightarrow$ Liveness (ensures something good eventually happens - processes can make progress).
 
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/595ed667-7440-452e-86db-f86ed19187cb" />
+
+
 
 
 
