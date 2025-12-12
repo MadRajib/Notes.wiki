@@ -280,3 +280,42 @@ typedef struct {
    * Priority Inversion is a condition where a higher-priority task is indirectly forced to wait for a lower-priority task to release a resource, thereby violating the principles of priority-based scheduling.
 
    * [read more](https://github.com/MadRajib/Notes/wiki/Modern-Concurrency-&-RTOS#priority-inversion--mitigation-crucial-rtos-topic)
+
+
+## Memory Management
+
+### Memory Layout of a Process
+- Porcess is a live and running program that is loaded into the mem and has unique Process Identifier (PID).
+- It remain running until it exits normally, or due to following signals
+   - SIGTERM: termination signal, allows process to clean up. Maskable
+   - SIGINT : interrupt singal sent using Ctrl + c. Maskable
+   - SIGKILL: kill singal doesn't let process to clean up. non Maskable
+- Static memory layout: layout of the executable file added by the compiler itself.
+   - size cmd can be used to see the static layout of an executable
+   ```bash
+   fat12$ size fat12
+   text    data     bss     dec     hex filename
+   3299     648    8256   12203    2fab fat12
+   ```
+- Dynamic memory layout: layout that comes at runtime while the process is being loaded.
+- **Static memory Layout**:
+   - **BSS Segment**:
+      - Stands for Block started by symbol.
+      - This segements holds uninitializd global vars or global vars set to zero.
+   - **DATA Segment**:
+      - This segment holds initialized global vars set to a non-zero value.
+   - **Note**:
+      ```c
+      func () {
+         static int i;        // this will be present in BSS segment
+         static int j = 1;    // this will be present in DATA segment
+      }
+      ```
+   - **Text Segment**:
+      - Contains all the machine-level instructions of a program.
+- **Dynamic memory Layout**:
+   - It is the runtime memory layout of a process and it exits as long as process is running.
+   - Loader takes care of executing, it spawns a new process and create the initial mem layout.
+   - It copies static layout from the executable file.
+   - More than that two new segment will also be added [stack and Heap].
+   
