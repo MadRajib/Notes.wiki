@@ -284,6 +284,59 @@ typedef struct {
 
 ## Memory Management
 
+- Executable and Linkable Format (ELF) is the standard binary format for executables, object code, shared libraries, and core dumps on Linux, most Unix-like systems, and many embedded platforms.
+- An ELF file is not just a dump of machine code; it's a structured container that tells the OS and the linker/loader exactly how to take the information within the file and map it into a running process's memory space.
+### Structure of an ELF File
+- The ELF file is structured to serve two purposes: **linking** (when building the executable) and **execution** (when running the executable).
+
+- ELF Header : "The ""master control panel"" for the file."
+   - Global file metadata and offsets.
+- Program Header Table : The OS-specific table.
+   - Used by the loader to map segments into memory at runtime.
+- Section Header Table : The linker-specific table. : 
+   - Used by the linker to combine object files.
+- Sections : "The actual content (code, data, etc.)."
+   - The payload of the executable.
+
+1. **ELF Header**
+   - This is the very first part of the file. It contains crucial metadata needed to read the rest of the file:
+      - Magic Number: Identifies the file as an ELF file (\x7fELF).
+      - Architecture: Specifies the instruction set (e.g., x86, x86-64, ARM).
+      - File Type: Defines the role (e.g., Executable, Relocatable Object, Shared Object).
+      - Entry Point: The virtual memory address where the OS should begin execution of the program.
+      - Offsets: Locations within the file of the Program Header Table and the Section Header Table.
+1. **.text Section (Code)**
+   - Content: This section holds the actual executable machine code instructions for the program's functions.
+
+   - Role: This is the core logic. When loaded into memory, this section is usually marked as Read-Only and Executable to prevent the program from accidentally or maliciously modifying its own code.
+1. **.data Section (Initialized Data)**
+   - Content: This holds initialized global and static variables (i.e., variables defined with a value, like int global_var = 10;).
+
+   - Role: This data is written into the process memory before execution starts. It is typically mapped as Read-Write.
+1. **.bss Section (Uninitialized Data)**
+   - BSS stands for Block Starting by Symbol.
+
+   - Content: This holds uninitialized global and static variables (i.e., variables defined without a value, like int global_var;).
+
+   - Role: The ELF file only stores the size required for the BSS section, not the data itself. This saves disk space. When the OS loads the program, it simply allocates the required memory space and initializes it all to zero before execution begins.
+
+1. **Relocation Information (.rel.text, .rel.data, etc.)**
+   - Content: A list of instructions for the linker (or the dynamic linker/loader at runtime).
+
+   - Role: When a program is compiled, the addresses of functions and variables from other files (or shared libraries) are not yet known. Relocation entries mark the specific spots in the .text or .data sections that need to be patched with the final, absolute address once all pieces have been assembled or loaded. This is essential for combining object files into a final executable or library.
+
+1. **Symbol Table (.symtab)**
+   - Content: A complete list of all symbols (functions, global variables, static variables) defined or referenced within the file.
+
+   - Role: Linking: The linker uses this table to resolve references between different object files.
+
+   - Shared Libraries: For shared libraries, it tracks which symbols are exported (made available) for other programs to use.
+
+1. Debug Information (e.g., .debug_info, .debug_line)
+   - Content: Optional, but extremely useful information for tools like GDB (the GNU Debugger). This typically includes the mapping between machine code addresses and the original source code lines, variable types, and structure layouts.
+
+   - Role: This information is generally stripped from the final production executable to save space and hide implementation details, but it is critical during the development and testing phase.
+
 ### Memory Layout of a Process
 - Porcess is a live and running program that is loaded into the mem and has unique Process Identifier (PID).
 - It remain running until it exits normally, or due to following signals
