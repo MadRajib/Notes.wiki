@@ -318,4 +318,46 @@ typedef struct {
    - Loader takes care of executing, it spawns a new process and create the initial mem layout.
    - It copies static layout from the executable file.
    - More than that two new segment will also be added [stack and Heap].
-   
+   - Stack segement is the default memory region where we allocatd variable from.
+      - it is a limited region in terms of size and cannot hold big objects in it.
+      - It grows downwards
+   - Heap segment is a bigger and adjustable region of memory
+      - Can hold big objects and huge arrays.
+      - Working with heap segment requires its own APIs like calloc and malloc and free.
+- To read the memory map of a process: see this [example](https://github.com/MadRajib/Notes/blob/master/pl_notes/c_notes/examples.md#print-memory-layout-of-a-process)
+   ```bash
+   command-line arguments and environment variables
+   ------------------------------------------------
+   STACK
+   ...
+   ...
+   HEAP
+   ------------------------------------------------
+   DATA
+   ------------------------------------------------
+   BSS
+   ------------------------------------------------
+   TEXT
+   ```
+- How OS knows where stack stops?
+   - It pre-allocates a fixed stack region + guard page.
+   - Touch guard → crash.
+- How OS knows where heap stops?
+   - Heap can grow only via syscalls (brk/mmap).
+   - OS rejects growth if the region would overlap reserved memory.
+   - No overlap can occur accidentally.
+- Do stack and heap meet?
+   - Not in modern systems.
+   - They have separated reserved address regions with large gaps between them.
+- Why buffer overflow works even though the OS has guard pages?
+   - Guard pages detect stack region overflow (stack pointer moving out of bounds)
+   - Buffer overflow exploits are inside already allocated stack pages
+- Modern protections (why exploitation is harder today)
+   - **Stack canaries**: Small secret value placed before return address. If overflow overwrites it → program aborts.
+   - ASLR (Address Space Layout Randomization): Makes it difficult to predict where stack/heap/code is located.
+   - NX / DEP (non-executable stack) : Prevents executing shellcode placed on stack.
+   - PIE binaries: Makes code addresses unpredictable.
+- Still, vulnerabilities exist because attackers use:
+   - ROP (Return-Oriented Programming)
+   - Bypassing canaries with partial overwrites
+   - Leaking addresses to bypass ASLR
